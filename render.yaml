@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: burka-jaalalaa-bot
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: MODE
+        value: webhook
+      # RENDER_EXTERNAL_URL is provided automatically by Render and used as WEBHOOK_URL.
+      - key: WEBHOOK_PATH
+        value: /webhook
+      - key: PORT
+        value: 8000
+      - key: PROFILE_USERNAME
+        value: BurkaJaalalaa
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET_TOKEN
+        generateValue: true
